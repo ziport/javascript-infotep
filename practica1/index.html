@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Práctica 1 — Mi Primer Programa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Courier New', monospace; background: #1e1e1e; color: #d4d4d4; padding: 2rem; }
+    h2   { color: #4ec9b0; margin-bottom: 0.25rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+    h1   { color: #ffffff; font-size: 1.4rem; margin-bottom: 1.5rem; }
+    .console {
+      background: #0d0d0d;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 1.5rem;
+      line-height: 2;
+      white-space: pre-wrap;
+      min-height: 120px;
+    }
+    .label { color: #6a9955; font-size: 0.75rem; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h2>JavaScript · INFOTEP</h2>
+  <h1>Práctica 1: Mi Primer Programa</h1>
+  <p class="label">▶ Salida de consola:</p>
+  <div class="console" id="output"></div>
+
+  <script>
+    const out = document.getElementById("output");
+    const _log = console.log.bind(console);
+    console.log = function (...args) {
+      _log(...args);
+      out.textContent += args.join(" ") + "\n";
+    };
+  </script>
+  <script src="practica1.js"></script>
+</body>
+</html>
